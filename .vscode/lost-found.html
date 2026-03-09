@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lost & Found - FoundIn</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .image-preview-container {
+      margin-top: 12px;
+      text-align: center;
+    }
+    .image-preview {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: 8px;
+      border: 2px dashed var(--gray-300);
+      object-fit: contain;
+      background: var(--gray-100);
+    }
+    .report-image {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background: var(--gray-200);
+    }
+    .no-image {
+      height: 140px;
+      background: var(--gray-200);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray-500);
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+    .file-label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: 600;
+      color: var(--gray-700);
+    }
+    .file-input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid var(--gray-300);
+      border-radius: 6px;
+      background: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo">FoundIn</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="lost-found.html" class="active">Lost & Found</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="about.html">Tentang</a></li>
+        <li><a href="help.html">Bantuan</a></li>
+        <li><a href="#form-section" class="btn-nav">Buat Laporan</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-gradient">
+    <div class="container">
+      <h1>Lost & Found</h1>
+      <p>Laporkan barang hilang atau yang Anda temukan</p>
+    </div>
+  </section>
+
+  <!-- Form Section -->
+  <section class="section section-alt" id="form-section">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:32px">
+        <span class="section-tag">Buat Laporan</span>
+        <h2>Isi Formulir Laporan</h2>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-lost" onclick="switchTab('lost')">❌ Barang Hilang</button>
+        <button class="tab-btn" id="tab-found" onclick="switchTab('found')">✅ Barang Ditemukan</button>
+      </div>
+
+      <!-- Form Barang Hilang -->
+      <div id="form-lost" class="form-card" style="max-width:640px;margin:0 auto">
+        <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:24px;color:var(--dark)">🔍 Laporkan Barang Hilang</h3>
+        <form id="lostForm" onsubmit="submitLostItem(event)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div class="form-group">
+              <label class="form-label">Nama Anda</label>
+              <input type="text" required class="form-input" placeholder="Nama lengkap Anda">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Kategori</label>
+              <select required class="form-select">
+                <option value="">Pilih kategori</option>
+                <option value="🐕 Hewan">🐕 Hewan</option>
+                <option value="📦 Barang">📦 Barang</option>
+                <option value="🚗 Kendaraan">🚗 Kendaraan</option>
+                <option value="👤 Orang">👤 Orang</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nama Barang / Hewan</label>
+            <input type="text" required class="form-input" placeholder="Contoh: Dompet hitam Fossil, Kucing persia putih">
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div class="form-group">
+              <label class="form-label">Lokasi Terakhir</label>
+              <input type="text" required class="form-input" placeholder="Contoh: Mall Grand Indonesia">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tanggal Hilang</label>
+              <input type="date" required class="form-input">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Deskripsi Lengkap</label>
+            <textarea required rows="4" class="form-textarea" placeholder="Jelaskan ciri-ciri khusus barang/hewan yang hilang. Semakin detail semakin baik."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nomor Kontak yang Bisa Dihubungi</label>
+            <input type="tel" required class="form-input" placeholder="08xx-xxxx-xxxx">
+          </div>
+          <div class="form-group">
+            <label class="file-label">Foto / Bukti Barang Hilang (opsional tapi sangat membantu)</label>
+            <input type="file" id="lostImage" accept="image/*" class="file-input">
+            <div class="image-preview-container" id="lostPreviewContainer">
+              <img id="lostPreview" class="image-preview" style="display:none;" alt="Preview gambar">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px">Kirim Laporan Kehilangan</button>
+        </form>
+      </div>
+
+      <!-- Form Barang Ditemukan -->
+      <div id="form-found" class="form-card" style="max-width:640px;margin:0 auto;display:none">
+        <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:24px;color:var(--dark)">✅ Laporkan Barang Ditemukan</h3>
+        <form id="foundForm" onsubmit="submitFoundItem(event)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div class="form-group">
+              <label class="form-label">Nama Anda</label>
+              <input type="text" required class="form-input" placeholder="Nama lengkap Anda">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Kategori</label>
+              <select required class="form-select">
+                <option value="">Pilih kategori</option>
+                <option value="🐕 Hewan">🐕 Hewan</option>
+                <option value="📦 Barang">📦 Barang</option>
+                <option value="🚗 Kendaraan">🚗 Kendaraan</option>
+                <option value="👤 Orang">👤 Orang</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nama Barang / Hewan</label>
+            <input type="text" required class="form-input" placeholder="Contoh: Dompet hitam, Kucing persia">
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div class="form-group">
+              <label class="form-label">Lokasi Ditemukan</label>
+              <input type="text" required class="form-input" placeholder="Contoh: Taman Kota Jakarta Pusat">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tanggal Ditemukan</label>
+              <input type="date" required class="form-input">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Deskripsi Barang</label>
+            <textarea required rows="4" class="form-textarea" placeholder="Jelaskan ciri-ciri barang/hewan yang Anda temukan. Jangan ungkap tanda khusus agar bisa digunakan untuk verifikasi pemilik."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nomor Kontak yang Bisa Dihubungi</label>
+            <input type="tel" required class="form-input" placeholder="08xx-xxxx-xxxx">
+          </div>
+          <div class="form-group">
+            <label class="file-label">Foto Barang yang Ditemukan (sangat membantu pemilik)</label>
+            <input type="file" id="foundImage" accept="image/*" class="file-input">
+            <div class="image-preview-container" id="foundPreviewContainer">
+              <img id="foundPreview" class="image-preview" style="display:none;" alt="Preview gambar">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px;background:linear-gradient(135deg,#38A169,#00897B)">Kirim Laporan Penemuan</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reports Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:28px">
+        <span class="section-tag">Daftar Laporan</span>
+        <h2>Semua Laporan Aktif</h2>
+        <div class="divider"></div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-row">
+        <button class="filter-btn active" id="filter-all" onclick="filterReports('all')">Semua</button>
+        <button class="filter-btn" id="filter-hewan" onclick="filterReports('🐕 Hewan')">🐕 Hewan</button>
+        <button class="filter-btn" id="filter-barang" onclick="filterReports('📦 Barang')">📦 Barang</button>
+        <button class="filter-btn" id="filter-kendaraan" onclick="filterReports('🚗 Kendaraan')">🚗 Kendaraan</button>
+        <button class="filter-btn" id="filter-orang" onclick="filterReports('👤 Orang')">👤 Orang</button>
+      </div>
+
+      <div class="grid-3" id="reports-container"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>FoundIn</h3>
+          <p>Platform Lost & Found Terpercaya Indonesia. Menghubungkan pemilik dan penemu barang secara aman dan mudah.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="lost-found.html">Lost & Found</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="about.html">Tentang</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Bantuan</h4>
+          <ul>
+            <li><a href="help.html">FAQ</a></li>
+            <li><a href="help.html">Cara Kerja</a></li>
+            <li><a href="about.html">Hubungi Kami</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Kebijakan Privasi</a></li>
+            <li><a href="#">Syarat & Ketentuan</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 FoundIn. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    let allReports = [
+      { type: 'lost', name: 'Rini Wulandari', category: '📦 Barang', item: 'Dompet Kulit Coklat Fossil', location: 'Mall Grand Indonesia, Jakarta', date: '2026-02-10', description: 'Dompet kulit coklat merk Fossil, berisi KTP, kartu ATM BCA, dan uang tunai.', contact: '0812-3456-7890', image: null, timestamp: new Date() },
+      { type: 'lost', name: 'Andika Saputra', category: '🐕 Hewan', item: 'Kucing Persia Putih "Luna"', location: 'Pondok Indah, Jakarta Selatan', date: '2026-02-09', description: 'Kucing persia putih bermata biru, memakai kalung merah, nama Luna di kalung.', contact: '0857-9012-3456', image: null, timestamp: new Date() },
+      { type: 'found', name: 'Pak Hendra', category: '📦 Barang', item: 'Kunci Motor Honda', location: 'MRT Lebak Bulus, Jakarta', date: '2026-02-11', description: 'Kunci motor dengan gantungan boneka beruang kecil warna kuning.', contact: '0878-5678-9012', image: null, timestamp: new Date() },
+      { type: 'lost', name: 'Sari Dewi', category: '📦 Barang', item: 'MacBook Air 2022 Silver', location: 'KRL Commuter Line, Stasiun Depok', date: '2026-02-08', description: 'MacBook Air M2 warna Silver dengan stiker bendera Indonesia. Ada retakan kecil di sudut kiri atas.', contact: '0895-3456-7890', image: null, timestamp: new Date() },
+      { type: 'found', name: 'Ibu Dewi', category: '📦 Barang', item: 'Dompet Hitam Berisi Uang', location: 'Minimarket Tebet, Jakarta Selatan', date: '2026-02-07', description: 'Dompet hitam berisi beberapa kartu dan uang tunai. Ada foto keluarga di dalamnya.', contact: '0812-9999-0000', image: null, timestamp: new Date() },
+      { type: 'lost', name: 'Budi Hartono', category: '🚗 Kendaraan', item: 'Honda Beat Merah 2021', location: 'Parkiran Plaza Semanggi', date: '2026-02-06', description: 'Honda Beat warna merah tahun 2021, plat B 1234 XYZ, ada goresan di spion kiri.', contact: '0819-1234-5678', image: null, timestamp: new Date() },
+    ];
+
+    let currentFilter = 'all';
+
+    document.getElementById('lostImage').addEventListener('change', function(e) {
+      previewImage(e.target, 'lostPreview');
+    });
+
+    document.getElementById('foundImage').addEventListener('change', function(e) {
+      previewImage(e.target, 'foundPreview');
+    });
+
+    function previewImage(input, previewId) {
+      const preview = document.getElementById(previewId);
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          preview.src = e.target.result;
+          preview.style.display = 'block';
+        }
+        reader.readAsDataURL(input.files[0]);
+      } else {
+        preview.style.display = 'none';
+      }
+    }
+
+    function switchTab(type) {
+      const lostTab = document.getElementById('tab-lost');
+      const foundTab = document.getElementById('tab-found');
+      const lostForm = document.getElementById('form-lost');
+      const foundForm = document.getElementById('form-found');
+
+      if (type === 'lost') {
+        lostTab.classList.add('active');
+        foundTab.classList.remove('active');
+        lostForm.style.display = 'block';
+        foundForm.style.display = 'none';
+      } else {
+        foundTab.classList.add('active');
+        lostTab.classList.remove('active');
+        foundForm.style.display = 'block';
+        lostForm.style.display = 'none';
+      }
+    }
+
+    function submitLostItem(event) {
+      event.preventDefault();
+      const form = event.target;
+      const imageInput = document.getElementById('lostImage');
+      let imageData = null;
+
+      if (imageInput.files && imageInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          imageData = e.target.result;
+          addReport('lost', form, imageData);
+        };
+        reader.readAsDataURL(imageInput.files[0]);
+      } else {
+        addReport('lost', form, null);
+      }
+    }
+
+    function submitFoundItem(event) {
+      event.preventDefault();
+      const form = event.target;
+      const imageInput = document.getElementById('foundImage');
+      let imageData = null;
+
+      if (imageInput.files && imageInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          imageData = e.target.result;
+          addReport('found', form, imageData);
+        };
+        reader.readAsDataURL(imageInput.files[0]);
+      } else {
+        addReport('found', form, null);
+      }
+    }
+
+    function addReport(type, form, imageData) {
+      allReports.unshift({
+        type: type,
+        name: form[0].value,
+        category: form[1].value,
+        item: form[2].value,
+        location: form[3].value,
+        date: form[4].value,
+        description: form[5].value,
+        contact: form[6].value,
+        image: imageData,
+        timestamp: new Date()
+      });
+
+      form.reset();
+      document.getElementById('lostPreview').style.display = 'none';
+      document.getElementById('foundPreview').style.display = 'none';
+
+      displayReports();
+      alert(type === 'lost' 
+        ? '✅ Laporan kehilangan berhasil dikirim! Semoga barang Anda segera ditemukan.' 
+        : '✅ Laporan penemuan berhasil dikirim! Terima kasih telah membantu sesama.');
+      
+      document.getElementById('reports-container').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterReports(category) {
+      currentFilter = category;
+      const buttons = ['filter-all', 'filter-hewan', 'filter-barang', 'filter-kendaraan', 'filter-orang'];
+      buttons.forEach(id => {
+        document.getElementById(id).classList.remove('active');
+      });
+      const activeId = category === 'all' ? 'filter-all' :
+        category === '🐕 Hewan' ? 'filter-hewan' :
+        category === '📦 Barang' ? 'filter-barang' :
+        category === '🚗 Kendaraan' ? 'filter-kendaraan' : 'filter-orang';
+      document.getElementById(activeId).classList.add('active');
+      displayReports();
+    }
+
+    function displayReports() {
+      const container = document.getElementById('reports-container');
+      const filtered = currentFilter === 'all' ? allReports : allReports.filter(r => r.category === currentFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--gray-500)">
+            <div style="font-size:3rem;margin-bottom:16px">📭</div>
+            <p style="font-size:1.1rem;font-weight:600">Belum ada laporan untuk kategori ini</p>
+            <p style="margin-top:8px;font-size:0.875rem">Jadilah yang pertama melaporkan!</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <div class="report-card">
+          ${item.image 
+            ? `<img src="${item.image}" class="report-image" alt="${item.item}">` 
+            : `<div class="no-image">Tidak ada foto</div>`}
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <span class="badge ${item.type === 'lost' ? 'badge-lost' : 'badge-found'}">
+              ${item.type === 'lost' ? '❌ Hilang' : '✅ Ditemukan'}
+            </span>
+            <span style="font-size:1.5rem">${item.category.split(' ')[0]}</span>
+          </div>
+          <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:10px;color:var(--dark)">${item.item}</h3>
+          <div style="margin-bottom:12px">
+            <p style="font-size:0.82rem;color:var(--gray-500);margin-bottom:3px">📍 ${item.location}</p>
+            <p style="font-size:0.82rem;color:var(--gray-500)">📅 ${new Date(item.date).toLocaleDateString('id-ID', { year:'numeric', month:'long', day:'numeric' })}</p>
+          </div>
+          <p style="font-size:0.875rem;color:var(--gray-600);line-height:1.6;margin-bottom:16px">${item.description}</p>
+          <div style="padding-top:14px;border-top:1px solid var(--gray-200)">
+            <p style="font-size:0.8rem;color:var(--gray-500);margin-bottom:4px">Dilaporkan oleh: <strong>${item.name}</strong></p>
+            <p style="font-size:0.82rem;color:var(--primary);font-weight:600">📞 ${item.contact}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    displayReports();
+  </script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bantuan - FoundIn</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo">FoundIn</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="lost-found.html">Lost & Found</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="about.html">Tentang</a></li>
+        <li><a href="help.html" class="active">Bantuan</a></li>
+        <li><a href="lost-found.html" class="btn-nav">Buat Laporan</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-gradient">
+    <div class="container">
+      <h1>Pusat Bantuan</h1>
+      <p>Temukan jawaban atas pertanyaan Anda dengan cepat dan mudah</p>
+    </div>
+  </section>
+
+  <!-- Quick Links -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Bantuan Cepat</span>
+        <h2>Ada yang Bisa Kami Bantu?</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card" style="cursor:pointer" onclick="scrollToSection('cara-kerja')">
+          <div class="feature-icon">📖</div>
+          <h3>Cara Kerja</h3>
+          <p>Pelajari bagaimana FoundIn bekerja dan cara membuat laporan kehilangan atau penemuan barang.</p>
+        </div>
+        <div class="feature-card" style="cursor:pointer" onclick="scrollToSection('faq')">
+          <div class="feature-icon">❓</div>
+          <h3>FAQ</h3>
+          <p>Jawaban untuk pertanyaan-pertanyaan yang paling sering ditanyakan oleh pengguna FoundIn.</p>
+        </div>
+        <div class="feature-card" style="cursor:pointer" onclick="scrollToSection('kontak')">
+          <div class="feature-icon">💬</div>
+          <h3>Hubungi Kami</h3>
+          <p>Tidak menemukan jawaban yang Anda cari? Tim kami siap membantu Anda langsung.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cara Kerja -->
+  <section class="section" id="cara-kerja">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Panduan</span>
+        <h2>Cara Menggunakan FoundIn</h2>
+        <div class="divider"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+        <div>
+          <h3 style="font-size:1.1rem;font-weight:700;color:var(--dark);margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--primary-light)">📋 Melaporkan Barang Hilang</h3>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="step-card">
+              <div class="step-number" style="width:32px;height:32px;font-size:0.85rem">1</div>
+              <div class="step-content">
+                <h3>Buka Halaman Lost & Found</h3>
+                <p>Klik menu "Lost & Found" atau tombol "Buat Laporan" di navigasi atas.</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-number" style="width:32px;height:32px;font-size:0.85rem">2</div>
+              <div class="step-content">
+                <h3>Pilih Tab "Barang Hilang"</h3>
+                <p>Pastikan Anda memilih tab yang benar sesuai dengan status laporan Anda.</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-number" style="width:32px;height:32px;font-size:0.85rem">3</div>
+              <div class="step-content">
+                <h3>Isi Form dengan Lengkap</h3>
+                <p>Masukkan nama, kategori, deskripsi detail, lokasi, tanggal, dan kontak Anda.</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-number" style="width:32px;height:32px;font-size:0.85rem">4</div>
+              <div class="step-content">
+                <h3>Kirim Laporan</h3>
+                <p>Laporan Anda akan langsung ditampilkan dan bisa dilihat seluruh komunitas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:1.1rem;font-weight:700;color:var(--dark);margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--primary-light)">🔍 Melaporkan Barang Temuan</h3>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="step-card">
+              <div class="step-number" style="width:32px;height:32px;font-size:0.85rem">1</div>
+              <div class="step-content">
+                <h3>Buka Halaman Lost & Found</h3>
+                <p>Akses halaman laporan melalui menu navigasi atau tombol CTA.</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-number" style="width:32px;height:32px;font-size:0.85rem">2</div>
+              <div class="step-content">
+                <h3>Pilih Tab "Barang Ditemukan"</h3>
+                <p>Gunakan tab "Barang Ditemukan" untuk melaporkan barang yang Anda temukan.</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-number" style="width:32px;height:32px;font-size:0.85rem">3</div>
+              <div class="step-content">
+                <h3>Deskripsikan Barang Temuan</h3>
+                <p>Isi detail barang tanpa mengungkap semua ciri khusus untuk verifikasi pemilik.</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-number" style="width:32px;height:32px;font-size:0.85rem">4</div>
+              <div class="step-content">
+                <h3>Tunggu Pemilik Menghubungi</h3>
+                <p>Pemilik barang akan menghubungi Anda melalui kontak yang Anda cantumkan.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">FAQ</span>
+        <h2>Pertanyaan yang Sering Diajukan</h2>
+        <div class="divider"></div>
+      </div>
+      <div style="max-width:760px;margin:0 auto">
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Apakah FoundIn gratis digunakan?</span>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Ya, FoundIn sepenuhnya gratis untuk digunakan. Anda dapat membuat laporan kehilangan maupun penemuan barang tanpa biaya apapun. Kami berkomitmen untuk menjaga layanan ini tetap gratis demi kepentingan komunitas.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Bagaimana cara memastikan barang yang ditemukan adalah milik saya?</span>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Proses verifikasi dilakukan dengan meminta pembuktian kepemilikan. Penemu akan meminta Anda menyebutkan detail spesifik tentang barang yang tidak tercantum dalam laporan publik, seperti tanda khusus, isi di dalam, atau informasi rahasia lainnya. Ini memastikan hanya pemilik sah yang bisa mengklaim barang.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Berapa lama laporan saya akan ditampilkan?</span>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Laporan akan ditampilkan secara aktif selama 30 hari. Setelah itu, laporan akan diarsipkan namun masih bisa dicari. Jika barang belum ditemukan setelah 30 hari, Anda dapat membuat laporan baru atau memperbarui laporan yang ada.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Apakah data pribadi saya aman di FoundIn?</span>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Keamanan data Anda adalah prioritas utama kami. Nomor telepon dan informasi pribadi hanya ditampilkan kepada pihak yang memiliki kepentingan langsung (pemilik atau penemu barang). Kami tidak menjual atau membagikan data pribadi kepada pihak ketiga manapun.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Bagaimana cara menghapus laporan setelah barang ditemukan?</span>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Saat ini Anda dapat menghubungi kami melalui email di <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="deb6bbb2b2b19eb8b1abb0bab7b0f0b7ba">[email&#160;protected]</a> untuk meminta penghapusan laporan setelah barang berhasil ditemukan. Fitur pengelolaan laporan mandiri sedang dalam pengembangan dan akan segera hadir.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Apakah FoundIn tersedia di seluruh Indonesia?</span>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-answer">
+            FoundIn dapat digunakan di seluruh Indonesia. Namun, efektivitas pencarian lebih tinggi di kota-kota besar yang memiliki komunitas pengguna aktif. Saat ini kami memiliki komunitas aktif di 34 kota termasuk Jakarta, Bandung, Surabaya, Medan, Makassar, dan kota-kota lainnya.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Apa yang harus dilakukan jika saya menemukan laporan palsu?</span>
+            <span class="icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Jika Anda menemukan laporan yang mencurigakan atau terindikasi penipuan, segera hubungi kami melalui email di <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f49c9198989bb4929b819a909d9ada9d90">[email&#160;protected]</a> dengan menyertakan detail laporan tersebut. Tim moderasi kami akan meninjau dan mengambil tindakan yang diperlukan dalam waktu 24 jam.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="kontak">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Kontak</span>
+        <h2>Masih Butuh Bantuan?</h2>
+        <div class="divider"></div>
+        <p>Tim kami siap membantu Anda. Jangan ragu untuk menghubungi kami.</p>
+      </div>
+      <div style="max-width:700px;margin:0 auto">
+        <div class="grid-3" style="margin-bottom:40px">
+          <div class="contact-card">
+            <div class="icon">📧</div>
+            <h3>Email</h3>
+            <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ec8489808083ac8a839982888582c28588">[sidiqmllna133@gmail.com]</a></p>
+            <p style="font-size:0.75rem;color:var(--gray-400);margin-top:4px">Respon dalam 24 jam</p>
+          </div>
+          <div class="contact-card">
+            <div class="icon">📱</div>
+            <h3>WhatsApp</h3>
+            <p>+62 838 7371 9282</p>
+            <p style="font-size:0.75rem;color:var(--gray-400);margin-top:4px">Senin–Jumat 08.00–17.00</p>
+          </div>
+          <div class="contact-card">
+            <div class="icon">💬</div>
+            <h3>Live Chat</h3>
+            <p>Tersedia di app</p>
+            <p style="font-size:0.75rem;color:var(--gray-400);margin-top:4px">Senin–Jumat 08.00–20.00</p>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:24px">Kirim Pesan</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div class="form-group">
+              <label class="form-label">Nama</label>
+              <input type="text" class="form-input" placeholder="Nama lengkap Anda">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" placeholder="email@contoh.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Topik</label>
+            <select class="form-select">
+              <option value="">Pilih topik</option>
+              <option>Laporan tidak muncul</option>
+              <option>Masalah verifikasi</option>
+              <option>Laporan palsu/spam</option>
+              <option>Saran fitur</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pesan</label>
+            <textarea class="form-textarea" rows="4" placeholder="Tuliskan pesan Anda di sini..."></textarea>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="alert('Pesan berhasil dikirim! Kami akan menghubungi Anda segera.')">Kirim Pesan</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>FoundIn</h3>
+          <p>Platform Lost & Found Terpercaya Indonesia. Menghubungkan pemilik dan penemu barang secara aman dan mudah.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="lost-found.html">Lost & Found</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="about.html">Tentang</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Bantuan</h4>
+          <ul>
+            <li><a href="help.html">FAQ</a></li>
+            <li><a href="help.html">Cara Kerja</a></li>
+            <li><a href="about.html">Hubungi Kami</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Kebijakan Privasi</a></li>
+            <li><a href="#">Syarat & Ketentuan</a></li>
+          </ul>
+        </div>
+      </div>
+      <div c
